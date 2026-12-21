@@ -1,0 +1,112 @@
+/* CRUSH, BABY! — direction « Bruised Rose ».
+   Chargée après style.css : ne change que la couleur, la typographie et la composition.
+   Version précédente (noir et papier) : versions/v1-monochrome/ */
+:root {
+  --paper: #E7DADB;          /* fond : rose meurtri */
+  --ink: #561E2C;            /* texte principal : sang séché */
+  --ink-2: #865B67;          /* texte secondaire */
+  --ink-3: #865B67;          /* annotations */
+  --rule: #561E2C2b;         /* filets */
+  --reading: #FAFAFA;        /* fond de lecture */
+  --serif: 'Cormorant', Georgia, serif;
+  --display: 'Cormorant', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --measure: 31rem;
+  --gutter: clamp(1.4rem, 6vw, 6rem);
+}
+
+body {
+  font: 400 clamp(1.22rem, 1.08rem + .42vw, 1.42rem)/1.58 var(--serif);
+  font-feature-settings: 'kern', 'liga', 'onum';
+}
+::selection { background: var(--ink); color: var(--paper); }
+
+/* lecture : les pages d'essai passent sur fond clair, l'encre reste la même */
+body[data-view='chapitre'], body[data-view='essai'] { --paper: var(--reading); --rule: #561E2C24; }
+body { transition: background-color .9s var(--ease); }
+
+/* navigation et étiquettes : Inter, fines, espacées */
+.anno, .nav a, .mast__brand, .mast__toggle, .invite, .meta, .player {
+  font-family: var(--sans); font-weight: 300; font-size: .7rem; letter-spacing: .14em;
+  font-feature-settings: 'kern', 'tnum';
+}
+.nav { gap: 1.9rem; }
+.nav a[aria-current='page']::after { bottom: -.6em; }
+.mast { padding-top: 1.5rem; padding-bottom: 1.3rem; }
+.mast__brand { font-weight: 400; color: var(--ink); }
+
+/* ---------- ouverture : asymétrique, beaucoup de vide ---------- */
+.opening { padding-top: 7rem; grid-template-rows: auto 1fr auto; }
+.opening__label { margin-bottom: clamp(2rem, 7vh, 5rem); }
+.opening__main { align-self: end; padding-left: clamp(0rem, 9vw, 9rem); }
+.opening__title {
+  font: 400 clamp(4.2rem, min(15vw, 24vh), 13.5rem)/.82 var(--display); letter-spacing: -.045em; color: var(--ink);
+}
+.opening__title em { display: block; font-style: italic; font-weight: 300; padding-left: .55em; letter-spacing: -.03em; }
+.opening__sub { font: italic 300 clamp(1.4rem, 1rem + 1.5vw, 2.3rem)/1.2 var(--display); margin-top: clamp(2.4rem, 5vw, 4rem); margin-left: clamp(0rem, 30vw, 26rem); max-width: 18ch; }
+.opening__sign { margin-left: clamp(0rem, 30vw, 26rem); color: var(--ink-2); }
+.opening__foot { padding-left: clamp(0rem, 9vw, 9rem); margin-top: clamp(3rem, 8vh, 6rem); }
+
+/* ---------- grille : marge étroite, texte décalé à droite ---------- */
+.row { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.row > .body { margin-left: clamp(0rem, 4vw, 4rem); }
+.row--shift > .body { margin-left: clamp(0rem, 14vw, 14rem); }
+.section { padding: clamp(6rem, 17vh, 11rem) 0; border-top-color: transparent; }
+.section + .section { border-top-color: var(--rule); }
+.section__title { font-weight: 400; letter-spacing: -.02em; }
+.section__sub { color: var(--ink-2); }
+
+.manifesto { padding-top: clamp(6rem, 18vh, 12rem); padding-bottom: clamp(5rem, 14vh, 9rem); }
+.manifesto .body p { font-weight: 400; font-size: clamp(1.6rem, 1.15rem + 1.6vw, 2.6rem); line-height: 1.26; max-width: 22ch; }
+.manifesto .body p:nth-child(2) { color: var(--ink-2); font-style: italic; }
+.manifesto .body p:last-child { margin-left: clamp(0rem, 8vw, 7rem); }
+
+/* table des matières */
+.toc__t { font-weight: 400; }
+.toc__n { color: var(--ink-2); }
+.toc__e { color: var(--ink-2); }
+.toc a:hover .toc__t { font-style: italic; }
+
+/* ---------- chapitres ---------- */
+.chapter-head { padding-top: clamp(9rem, 24vh, 15rem); padding-bottom: clamp(4rem, 10vh, 7rem); }
+.chapter-head__t { font-weight: 400; letter-spacing: -.035em; line-height: .9; }
+.chapter-head__e { color: var(--ink-2); max-width: 26ch; margin-left: clamp(0rem, 6vw, 6rem); }
+.chapter-head__n { color: var(--ink-2); }
+.essay .body { font-size: 1.06em; }
+.essay .body p { hyphens: manual; }
+.essay__ch { font-weight: 400 !important; }
+
+/* citation détachée : sortie du texte, vers la gauche, sans boîte */
+.pull {
+  border-top: 1px solid var(--ink); border-bottom: 0;
+  margin: 3em 0 3em clamp(-14rem, -16vw, 0rem); padding: 1.3em 0 0;
+  font: italic 400 clamp(1.7rem, 1.2rem + 1.9vw, 2.9rem)/1.14 var(--display); letter-spacing: -.01em; max-width: 21ch;
+}
+
+/* fragments, épisodes, pager */
+.frags blockquote { font-weight: 400; }
+.ep__t { font-weight: 400; }
+.ep.is-playing .ep__t { font-style: italic; }
+.pager { border-top-color: var(--rule); }
+.pager__t { font-weight: 400; }
+.player { border-top-color: var(--rule); }
+.player__bar span { height: 1px; margin-top: 0; }
+.colophon { border-top-color: var(--rule); }
+.colophon__title { font-weight: 400; }
+.confess-box textarea { border-top-color: var(--rule); }
+
+@media (max-width: 860px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .row > .body, .row--shift > .body { margin-left: 0; }
+  .opening__main, .opening__foot { padding-left: 0; }
+  .opening__sub, .opening__sign { margin-left: 2.2rem; }
+  .manifesto .body p:last-child { margin-left: 1.6rem; }
+  .chapter-head__e { margin-left: 0; }
+  .pull { margin-left: 0; }
+  .essay .body p { hyphens: auto; -webkit-hyphens: auto; }
+  .opening__foot { margin-top: 2.6rem; }
+  .nav a { font-family: var(--display); font-weight: 400; font-size: 2.2rem; letter-spacing: -.01em; }
+  .nav a[aria-current='page'] { font-style: italic; }
+  .nav a[aria-current='page']::after { content: none; }
+  .nav__lang { font-family: var(--sans) !important; font-size: .75rem !important; letter-spacing: .14em !important; font-weight: 300 !important; }
+}
