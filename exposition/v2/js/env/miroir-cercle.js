@@ -6,7 +6,7 @@
    deviennent abstraits. Une plaque est plus claire que les autres : c'est le passage. */
 import * as THREE from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { planTexte } from '../texte.js?v=153112';
+import { planTexte } from '../texte.js?v=160050';
 
 export function creer({ mobile, reduit, renderer }, cfg) {
   const scene = new THREE.Scene();

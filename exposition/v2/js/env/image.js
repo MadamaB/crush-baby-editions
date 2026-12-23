@@ -2,7 +2,7 @@
    C'est l'environnement à utiliser pour ajouter une installation à partir de ses propres images ou vidéos.
    Sans média, c'est un espace sombre où flotte une poussière de lumière (emplacement de développement). */
 import * as THREE from 'three';
-import { planTexte } from '../texte.js?v=153112';
+import { planTexte } from '../texte.js?v=160050';
 
 export function creer({ mobile, reduit }, cfg) {
   const scene = new THREE.Scene();

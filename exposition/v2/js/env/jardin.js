@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { planTexte } from '../texte.js?v=153112';
+import { planTexte } from '../texte.js?v=160050';
 
 const EAU = {
   name: 'Eau',
@@ -139,13 +139,14 @@ export function creer({ mobile, reduit, renderer }, cfg) {
           const hit = new THREE.Raycaster(cam.clone(), dir.normalize(), .1, n + .5).intersectObjects(glaces, false)[0];
           return !hit || hit.object === c.v || hit.distance > n - 1.2;
         });
-      let v = choix[0]?.v || (cam.z - ZM < 16 && !ecrits.has(passage) ? passage : null);
+      let v = f.passage ? passage : choix[0]?.v || (cam.z - ZM < 16 && !ecrits.has(passage) ? passage : null);
       if (!v) {                                                // aucun miroir idéal : le miroir le plus en vue devant soi (jamais dans le vide)
         const autres = glaces.map(g => { g.getWorldPosition(P); const d = cam.z - P.z, a = Math.abs(Math.atan2(P.x - cam.x, d)); return { g, d, s: a + Math.abs(d - 8) * .04 + (ecrits.has(g) ? .6 : 0) }; })
           .filter(c => c.d > 2.5).sort((x, y) => x.s - y.s);
         v = autres[0]?.g || passage;
         v.children.filter(o => o.userData.ecrit !== undefined).forEach(o => o.userData.eteint = true);   // on efface ce qui y était écrit
       }
+      if (ecrits.has(v)) v.children.filter(o => o.userData.ecrit !== undefined).forEach(o => o.userData.eteint = true);
       ecrits.add(v);
       const { w = 4.6, h = 13 } = v.userData;
       const m = planTexte(f.texte, { largeur: w * .84, couleur: '#561E2C', taille: 140, italique: true, align: 'center', poids: 500 });

@@ -4,8 +4,8 @@
    la lumière a viré, la porte est entrouverte, un autre fragment est apparu sur le mur. */
 import * as THREE from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { concrete } from '../beton.js?v=153112';
-import { planTexte } from '../texte.js?v=153112';
+import { concrete } from '../beton.js?v=160050';
+import { planTexte } from '../texte.js?v=160050';
 
 export function creer({ mobile, reduit }, cfg) {
   const boucle = cfg.variante === 'boucle';

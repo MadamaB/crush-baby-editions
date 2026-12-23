@@ -7,10 +7,10 @@
      largeur, profondeur, hauteur            passage { type: 'porte' | 'portes' | 'rideau' | 'lumiere', couleur } */
 import * as THREE from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { concrete } from '../beton.js?v=153112';
-import { planTexte } from '../texte.js?v=153112';
-import { EXPERIENCES, regler } from './experiences.js?v=153112';
-import { creerTelephone } from '../telephone.js?v=153112';
+import { concrete } from '../beton.js?v=160050';
+import { planTexte } from '../texte.js?v=160050';
+import { EXPERIENCES, regler } from './experiences.js?v=160050';
+import { creerTelephone } from '../telephone.js?v=160050';
 
 export function creer({ mobile, reduit, son, renderer }, cfg) {
   const R = Object.assign({ matiere: 'beton', mur: '#d9c6c8', sol: '#8a7f80', mots: '#561E2C', lumiere: '#fff0ec', fond: '#141414',

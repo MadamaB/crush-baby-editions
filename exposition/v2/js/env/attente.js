@@ -5,8 +5,8 @@
 import * as THREE from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { concrete } from '../beton.js?v=153112';
-import { planTexte } from '../texte.js?v=153112';
+import { concrete } from '../beton.js?v=160050';
+import { planTexte } from '../texte.js?v=160050';
 
 export function creer({ mobile, reduit, son }, cfg) {
   const scene = new THREE.Scene();

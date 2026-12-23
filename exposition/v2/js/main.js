@@ -1,13 +1,13 @@
 /* CRUSH, BABY! — l'exposition · V2. Le moteur : scènes, passages, textes, sons, navigation.
    Le contenu vit dans contenu/scenes.js ; chaque environnement dans js/env/. */
 import * as THREE from 'three';
-import { Son } from './son.js?v=153112';
-import * as couloir from './env/couloir.js?v=153112';
-import * as miroir from './env/miroir.js?v=153112';
-import * as attente from './env/attente.js?v=153112';
-import * as image from './env/image.js?v=153112';
-import * as jardin from './env/jardin.js?v=153112';
-import * as episode from './env/episode.js?v=153112';
+import { Son } from './son.js?v=160050';
+import * as couloir from './env/couloir.js?v=160050';
+import * as miroir from './env/miroir.js?v=160050';
+import * as attente from './env/attente.js?v=160050';
+import * as image from './env/image.js?v=160050';
+import * as jardin from './env/jardin.js?v=160050';
+import * as episode from './env/episode.js?v=160050';
 
 const ENV = { couloir, miroir, attente, image, jardin, episode };
 const X = window.EXPO2;

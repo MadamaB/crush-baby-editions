@@ -76,6 +76,7 @@ window.EXPO2 = {
         { texte: 'Perhaps you were looking\nat yourself.', ou: 'glace', delai: 3.5, chant: 74.6 },
         { texte: 'Welcome to my little secret garden.', ou: 'glace', delai: 30, chant: 90 },
         { texte: 'A crush is a mirror.', ou: 'glace', delai: 55, chant: 82.5 },
+        { texte: 'Welcome to\nCRUSH, BABY!', ou: 'glace', passage: true, delai: 62, chant: 98.5 },   // on the last mirror, the one you walk into
       ],
       son: { identite: 'miroir', couches: [{ src: 'medias/a-crush-is-a-mirror.m4a?v=140844', volume: .9, boucle: false, soustitres: 'a-crush-is-a-mirror' }] },
       objet: { type: 'miroir', action: 'suivant', label: 'Walk into the mirror' },
