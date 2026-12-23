@@ -39,11 +39,11 @@ CB.sc = 'https://soundcloud.com/madama-butterfly-384702316';
 CB.archives = [
   { n: '01', titre: 'Soho Sexshop', slug: 'soho-sexshop-mp3', duree: '6:07', description: '' },
   { n: '02', titre: 'Skirt Club', slug: 'skirt-club-crush-baby-final', duree: '6:08', description: '' },
-  { n: '03', titre: 'Whole Festival', slug: 'whole-festival-crush-baby', duree: '6:48', description: '' },
-  { n: '04', titre: 'Forbidden Romance', slug: 'forbidden-romance-mp3', duree: '6:31', description: '' },
-  { n: '05', titre: 'NYE Berghain', slug: 'nye-berghain-2-mp3', duree: '5:49', description: '' },
-  { n: '06', titre: 'Maison Pourpre', slug: 'maison-pourpre', duree: '5:24', description: '' },
-  { n: '07', titre: 'Screams & Whispers', slug: 'screams-whispers', duree: '5:08', description: '' },
-  { n: '08', titre: 'Klub Verboten', slug: 'klub-verboten', duree: '5:54', description: '' },
+  { n: '03', titre: 'Klub Verboten', slug: 'klub-verboten', duree: '5:54', description: '' },
+  { n: '04', titre: 'Whole Festival', slug: 'whole-festival-crush-baby', duree: '6:48', description: '' },
+  { n: '05', titre: 'Forbidden Romance', slug: 'forbidden-romance-mp3', duree: '6:31', description: '' },
+  { n: '06', titre: 'NYE Berghain', slug: 'nye-berghain-2-mp3', duree: '5:49', description: '' },
+  { n: '07', titre: 'Maison Pourpre', slug: 'maison-pourpre', duree: '5:24', description: '' },
+  { n: '08', titre: 'Screams & Whispers', slug: 'screams-whispers', duree: '5:08', description: '' },
   { n: '09', titre: 'One Way to a Crush', slug: 'one-way-to-a-crush', duree: '4:48', description: '' },
 ];

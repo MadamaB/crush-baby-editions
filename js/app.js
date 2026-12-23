@@ -89,6 +89,7 @@
           ${sectionHead(T.archives, T.archives, T.archivesSub)}
           <div class="row"><div class="margin"></div><div class="body" style="max-width:none">
             <ol class="eps">${archives.slice(-3).reverse().map(epRow).join('')}</ol>
+            <p class="anno credit" style="margin-top:1.4rem">${T.credit}</p>
             <p style="margin-top:1.6rem"><a class="invite invite--line" href="#/archives">${T.allArchives} <span aria-hidden="true">→</span></a></p>
           </div></div>
         </section>
@@ -198,7 +199,7 @@
       document.title = `${T.archives} — CRUSH, BABY!`;
       return `<div class="sheet">
         <header class="chapter-head">${row(`<p class="anno">${T.podcast}</p>`, `<h1 class="chapter-head__t">${T.archives}</h1><p class="chapter-head__e">${T.archivesSub}</p>`)}</header>
-        <div class="row" style="padding-bottom:6rem"><div class="margin"><p class="anno">${T.episodes(archives.length)}<br>${T.version}</p></div><div class="body" style="max-width:none">
+        <div class="row" style="padding-bottom:6rem"><div class="margin"><p class="anno">${T.episodes(archives.length)}<br>${T.version}</p><p class="anno credit">${T.credit}</p></div><div class="body" style="max-width:none">
           <ol class="eps">${archives.map(epRow).join('')}</ol>
           <p style="margin-top:2rem"><a class="invite invite--line" href="${sc}" target="_blank" rel="noopener">${T.allVoices} <span aria-hidden="true">↗</span></a></p>
         </div></div>
@@ -223,7 +224,7 @@
   };
 
   /* ---------- navigation ---------- */
-  nav.innerHTML = site.nav.map(([k, l]) => `<a href="#/${k}" data-k="${k}">${l}</a>`).join('') + `<a class="nav__lang" id="lang" href="${T.other.base}" hreflang="${T.other.code}" lang="${T.other.code}" aria-label="${T.other.name}">${T.other.label}</a>`;
+  nav.innerHTML = site.nav.map(([k, l]) => `<a href="#/${k}" data-k="${k}">${l}</a>`).join('') + `<a class="nav__expo" href="${T.expo.href}"${T.expo.lang ? ` hreflang="${T.expo.lang}"` : ''}>${T.expo.label}</a>` + `<a class="nav__lang" id="lang" href="${T.other.base}" hreflang="${T.other.code}" lang="${T.other.code}" aria-label="${T.other.name}">${T.other.label}</a>`;
   $('#mast .mast__brand').setAttribute('href', '#/');
   document.querySelector('.skip').textContent = T.skip; nav.setAttribute('aria-label', T.mainNav);
   $('#playerClose').setAttribute('aria-label', T.closePlayer);

@@ -110,3 +110,6 @@ body { transition: background-color .9s var(--ease); }
   .nav a[aria-current='page']::after { content: none; }
   .nav__lang { font-family: var(--sans) !important; font-size: .75rem !important; letter-spacing: .14em !important; font-weight: 300 !important; }
 }
+
+/* crédit des épisodes */
+.credit { margin-top: 1.6rem; line-height: 1.9; text-transform: none; letter-spacing: .04em; font-size: .78rem; }

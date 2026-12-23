@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<title>CRUSH, BABY! — The Exhibition</title>
+<meta name="description" content="A sentimental study of human disorders. An immersive exhibition by Madama Bitterfly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>
+</head>
+<body class="est-ouverture">
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- opening card -->
+<section class="ouverture" id="ouverture" aria-labelledby="titre">
+  <p class="petit" id="ouvLabel"></p>
+  <h1 class="ouverture__titre" id="titre">CRUSH,<em>BABY!</em></h1>
+  <p class="ouverture__sous" id="ouvSous"></p>
+  <p class="ouverture__sign" id="ouvSign"></p>
+  <p class="ouverture__date petit" id="ouvDate" hidden></p>
+  <div class="ouverture__actions">
+    <button type="button" class="entrer" id="btnEntrer">Enter <span aria-hidden="true">→</span></button>
+    <button type="button" class="petit son-bascule" id="btnSonOuv" aria-pressed="false"><span class="pastille" aria-hidden="true"></span>Sound</button>
+  </div>
+  <p class="petit ouverture__note">Headphones recommended. Arrow keys to move.</p>
+</section>
+
+<!-- navigation : n'apparaît que lorsque l'on bouge -->
+<header class="nav" id="nav" aria-label="Exhibition navigation">
+  <p class="petit nav__lieu" id="lieu"></p>
+  <div class="nav__outils">
+    <button type="button" class="petit" id="btnPlan" aria-haspopup="dialog">Map</button>
+    <button type="button" class="petit son-bascule" id="btnSon" aria-pressed="false"><span class="pastille" aria-hidden="true"></span>Sound</button>
+    <button type="button" class="petit" id="btnEcran" hidden>Fullscreen</button>
+    <a class="petit" id="lienQuitter" href="../../">Leave</a>
+  </div>
+</header>
+<button type="button" class="fleche fleche--g petit" id="btnPrec" aria-label="Previous space">←</button>
+<button type="button" class="fleche fleche--d petit" id="btnSuiv" aria-label="Next space">→</button>
+<button type="button" class="agir petit" id="btnAgir"></button>
+
+<div class="etiquette-curseur petit" id="etiquette" aria-hidden="true"></div>
+<div class="interruption" id="interruption" aria-hidden="true"><p></p></div>
+<div class="fin-boucle" id="finBoucle" hidden>
+  <button type="button" class="entrer" id="btnRecommencer">Again <span aria-hidden="true">↺</span></button>
+  <a class="petit" id="lienSortir" href="../../">Leave the exhibition</a>
+</div>
+<div class="developpement petit" id="dev" hidden></div>
+
+<div class="plan" id="plan" role="dialog" aria-modal="true" aria-labelledby="planT" hidden>
+  <p class="petit" id="planT">The spaces</p>
+  <ol id="planListe"></ol>
+  <button type="button" class="petit" id="planFermer">Close</button>
+</div>
+
+<p class="soustitre" id="soustitre" aria-live="off"></p>
+<div class="voile" id="voile" aria-hidden="true"></div>
+<p class="lecteur-ecran" id="annonce" aria-live="polite"></p>
+<noscript><p class="ouverture">This exhibition requires JavaScript and WebGL.</p></noscript>
+
+<script src="contenu/soustitres.js?v=153112"></script>
+<script src="contenu/scenes.js?v=153112"></script>
+<script type="module" src="js/main.js?v=153112"></script>
+</body>
+</html>
